@@ -30,4 +30,10 @@ Route::get('/buku/export', [BukuController::class, 'export'])
 Route::resource('buku', BukuController::class);
 
 // Resource route untuk Anggota
+Route::get('/anggota/export', [AnggotaController::class, 'export'])
+    ->name('anggota.export');
+
+Route::get('/anggota/search', [AnggotaController::class, 'search'])
+    ->name('anggota.search');
+
 Route::resource('anggota', AnggotaController::class);

@@ -1,107 +1,116 @@
-# Tugas Pertemuan 12 - Pemrograman Web 2
+# 📚 Tugas Pertemuan 14 - Pemrograman Web 2
 
-Nama : Indri Oktavia Ramadani
-NIM : 60324078
+Nama : Indri Oktavia Ramadani  
+NIM : 60324078  
 Matkul : Pemweb II (B)
 
-## Deskripsi
+---
 
-Project ini merupakan pengembangan aplikasi Perpustakaan berbasis Laravel yang digunakan untuk implementasi:
+## 📖 Deskripsi
 
-* Validation Rules Advanced
-* Bulk Delete Buku
-* Export Data Buku ke CSV
+Project ini merupakan pengembangan aplikasi **Manajemen Anggota berbasis Laravel** yang digunakan untuk implementasi:
+
+- Auto Generate Kode Anggota
+- Export Data Anggota ke Excel
+- Advanced Search & Filter Anggota
 
 ---
 
-## Tugas 1
+## 🧩 Tugas 1 - Auto Generate Kode Anggota
 
-### Validation Rules Advanced
+Fitur ini digunakan untuk membuat kode anggota secara otomatis dengan format:
 
-Menambahkan validasi lanjutan pada form buku.
+AGT-[TAHUN]-[NOMOR_URUT]
 
-Fitur Validation:
+Contoh:
+- AGT-2026-001
+- AGT-2026-002
+- AGT-2026-003
 
-* Custom Validation Rule Kode Buku
-* Format kode buku: BK-XXX-000
-* Validasi data menggunakan Rule Laravel
-* Error Message Bahasa Indonesia
+### Fitur:
+- Kode dibuat otomatis berdasarkan tahun berjalan
+- Nomor urut otomatis bertambah
+- Format 3 digit menggunakan `str_pad`
+- Field tidak bisa diedit (readonly)
 
-Contoh Format:
+### Implementasi:
+- Menggunakan helper function di controller
+- Dipanggil di method `create()`
+- Ditampilkan di form input create anggota
 
-* BK-PROG-001
-* BK-DB-002
-
-### Screenshot Tugas 1
-
-![Validation](screenshots/validation.png)
-
----
-
-## Tugas 2
-
-### Bulk Delete Buku
-
-Menambahkan fitur hapus banyak data buku sekaligus.
-
-Fitur:
-
-* Checkbox pada setiap buku
-* Checkbox Pilih Semua
-* Hapus banyak data sekaligus
-* Notifikasi berhasil menghapus data
-
-### Pengujian
-
-Pengujian yang dilakukan:
-
-* Memilih satu buku
-* Memilih beberapa buku
-* Menggunakan tombol Pilih Semua
-* Menghapus data terpilih
+### Screenshot
+![Auto Generate](screenshots/auto-generate.png)
 
 ---
 
-## Tugas 3
+## 📊 Tugas 2 - Export Anggota ke Excel
 
-### Export Buku ke CSV
+Fitur export data anggota ke file Excel menggunakan package:
 
-Menambahkan fitur export data buku ke file CSV.
+maatwebsite/excel
 
-Fitur Export:
+### Fitur:
+- Export seluruh data anggota
+- Format file .xlsx
+- Nama file otomatis berdasarkan tanggal & waktu
+- Data sesuai database
 
-* Export seluruh data buku
-* Format file CSV
-* Nama file otomatis berdasarkan tanggal dan waktu
-* Data dapat dibuka menggunakan Microsoft Excel
+### Kolom Export:
+- Kode Anggota
+- Nama
+- Email
+- Telepon
+- Alamat
+- Tanggal Lahir
+- Jenis Kelamin
+- Pekerjaan
+- Status
+- Tanggal Daftar
 
-Kolom Export:
+### Pengujian:
+- Klik tombol Export Excel
+- File terdownload
+- Data sesuai database
+- Bisa dibuka di Excel
 
-* Kode Buku
-* Judul
-* Kategori
-* Pengarang
-* Penerbit
-* Tahun Terbit
-* ISBN
-* Harga
-* Stok
-
-### Pengujian
-
-Pengujian yang dilakukan:
-
-* Klik tombol Export CSV
-* File berhasil terunduh
-* Data sesuai dengan database
-* File dapat dibuka di Excel
-
-### Screenshot Tugas 3
-
-![Export CSV](screenshots/export-csv.png)
+### Screenshot
+![Export Excel](screenshots/export-excel.png)
 
 ---
 
-## Kesimpulan
+## 🔍 Tugas 3 - Advanced Search & Filter
 
-Pada pertemuan ini berhasil diimplementasikan validasi lanjutan menggunakan Custom Validation Rule, fitur Bulk Delete untuk menghapus banyak data buku sekaligus, serta fitur Export CSV untuk mengunduh data buku dari sistem perpustakaan.
+Fitur untuk mencari dan memfilter data anggota.
+
+### Fitur Search:
+- Search nama, email, telepon
+- Filter jenis kelamin
+- Filter status
+- Filter pekerjaan
+
+### Fitur Tambahan:
+- Tombol reset filter
+- Statistik hasil pencarian:
+  - Total anggota
+  - Aktif
+  - Nonaktif
+
+### Pengujian:
+- Search keyword
+- Filter data
+- Reset filter
+- Validasi hasil sesuai
+
+### Screenshot
+![Search Filter](screenshots/search-filter.png)
+
+---
+
+## 🏁 Kesimpulan
+
+Project ini berhasil mengimplementasikan:
+- Auto generate kode anggota
+- Export data ke Excel
+- Search & filter data anggota
+
+Semua fitur membantu meningkatkan pengelolaan data anggota pada aplikasi perpustakaan berbasis Laravel.
