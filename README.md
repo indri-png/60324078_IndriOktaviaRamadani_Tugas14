@@ -1,116 +1,168 @@
-# 📚 Tugas Pertemuan 14 - Pemrograman Web 2
+# 📚 Tugas Pertemuan 15 - Pemrograman Web 2
 
-Nama : Indri Oktavia Ramadani  
-NIM : 60324078  
-Matkul : Pemweb II (B)
-
----
-
-## 📖 Deskripsi
-
-Project ini merupakan pengembangan aplikasi **Manajemen Anggota berbasis Laravel** yang digunakan untuk implementasi:
-
-- Auto Generate Kode Anggota
-- Export Data Anggota ke Excel
-- Advanced Search & Filter Anggota
+**Nama** : Indri Oktavia Ramadani
+**NIM** : 60324078
+**Matkul** : Pemrograman Web II (B)
 
 ---
 
-## 🧩 Tugas 1 - Auto Generate Kode Anggota
+# 📖 Deskripsi
 
-Fitur ini digunakan untuk membuat kode anggota secara otomatis dengan format:
+Project ini merupakan pengembangan aplikasi **Sistem Informasi Perpustakaan berbasis Laravel** dengan menambahkan fitur pengelolaan transaksi peminjaman buku.
 
-AGT-[TAHUN]-[NOMOR_URUT]
+Pada pertemuan ini berhasil diimplementasikan beberapa fitur utama, yaitu:
 
-Contoh:
-- AGT-2026-001
-- AGT-2026-002
-- AGT-2026-003
+* Pengembalian Buku dan Perhitungan Denda
+* Laporan Transaksi beserta Export PDF
+* Notifikasi Keterlambatan Pengembalian Buku
 
-### Fitur:
-- Kode dibuat otomatis berdasarkan tahun berjalan
-- Nomor urut otomatis bertambah
-- Format 3 digit menggunakan `str_pad`
-- Field tidak bisa diedit (readonly)
+---
 
-### Implementasi:
-- Menggunakan helper function di controller
-- Dipanggil di method `create()`
-- Ditampilkan di form input create anggota
+# 📚 Tugas 1 - Fitur Pengembalian Buku
+
+Fitur ini digunakan untuk melakukan proses pengembalian buku oleh anggota perpustakaan.
+
+### Fitur
+
+* Tombol **Kembalikan Buku** pada halaman detail transaksi
+* Update status transaksi menjadi **Dikembalikan**
+* Update tanggal pengembalian otomatis
+* Perhitungan denda keterlambatan
+* Penambahan stok buku secara otomatis setelah dikembalikan
+
+### Perhitungan Denda
+
+Ketentuan denda:
+
+* Rp5.000 per hari keterlambatan
+* Denda hanya dihitung jika melewati batas tanggal pengembalian
+* Total denda ditampilkan pada halaman detail transaksi
+
+### Pengujian
+
+* Melakukan peminjaman buku
+* Mengembalikan buku sebelum jatuh tempo (tanpa denda)
+* Mengembalikan buku setelah jatuh tempo (dengan denda)
+* Memastikan stok buku bertambah otomatis
 
 ### Screenshot
-![Auto Generate](screenshots/auto-generate.png)
+
+#### Detail Transaksi
+
+![Detail Transaksi](screenshots/detail-transaksi.png)
+
+#### Pengembalian Buku
+
+![Pengembalian Buku](screenshots/pengembalian-buku.png)
 
 ---
 
-## 📊 Tugas 2 - Export Anggota ke Excel
+# 📊 Tugas 2 - Laporan Transaksi
 
-Fitur export data anggota ke file Excel menggunakan package:
+Fitur laporan digunakan untuk melihat seluruh data transaksi peminjaman dengan berbagai filter.
 
-maatwebsite/excel
+### Fitur
 
-### Fitur:
-- Export seluruh data anggota
-- Format file .xlsx
-- Nama file otomatis berdasarkan tanggal & waktu
-- Data sesuai database
+* Filter berdasarkan rentang tanggal
+* Filter berdasarkan status transaksi
+* Filter berdasarkan anggota
+* Menampilkan total transaksi
+* Menampilkan total denda
+* Export laporan ke format PDF
 
-### Kolom Export:
-- Kode Anggota
-- Nama
-- Email
-- Telepon
-- Alamat
-- Tanggal Lahir
-- Jenis Kelamin
-- Pekerjaan
-- Status
-- Tanggal Daftar
+### Filter
 
-### Pengujian:
-- Klik tombol Export Excel
-- File terdownload
-- Data sesuai database
-- Bisa dibuka di Excel
+* Dari Tanggal
+* Sampai Tanggal
+* Status
+
+  * Semua
+  * Dipinjam
+  * Dikembalikan
+* Anggota
+
+### Pengujian
+
+* Filter berdasarkan tanggal
+* Filter berdasarkan status
+* Filter berdasarkan anggota
+* Export laporan ke PDF
+* Memastikan data sesuai filter yang dipilih
 
 ### Screenshot
-![Export Excel](screenshots/export-excel.png)
+
+#### Halaman Laporan
+
+![Laporan](screenshots/laporan-transaksi.png)
+
+#### Export PDF
+
+![Export PDF](screenshots/export-pdf.png)
 
 ---
 
-## 🔍 Tugas 3 - Advanced Search & Filter
+# 🔔 Tugas 3 - Notifikasi Keterlambatan
 
-Fitur untuk mencari dan memfilter data anggota.
+Fitur ini digunakan untuk memberikan informasi mengenai buku yang telah melewati batas waktu pengembalian.
 
-### Fitur Search:
-- Search nama, email, telepon
-- Filter jenis kelamin
-- Filter status
-- Filter pekerjaan
+## Dashboard Widget
 
-### Fitur Tambahan:
-- Tombol reset filter
-- Statistik hasil pencarian:
-  - Total anggota
-  - Aktif
-  - Nonaktif
+### Fitur
 
-### Pengujian:
-- Search keyword
-- Filter data
-- Reset filter
-- Validasi hasil sesuai
+* Card **Buku Terlambat**
+* Menampilkan jumlah transaksi yang terlambat
+* Menampilkan daftar anggota yang terlambat mengembalikan buku
 
 ### Screenshot
-![Search Filter](screenshots/search-filter.png)
+
+![Dashboard Terlambat](screenshots/dashboard-terlambat.png)
 
 ---
 
-## 🏁 Kesimpulan
+## Badge Keterlambatan
 
-Project ini berhasil mengimplementasikan:
-- Auto generate kode anggota
-- Export data ke Excel
-- Search & filter data anggota
+Pada halaman daftar transaksi ditambahkan badge berwarna merah apabila transaksi telah melewati tanggal pengembalian.
 
-Semua fitur membantu meningkatkan pengelolaan data anggota pada aplikasi perpustakaan berbasis Laravel.
+### Fitur
+
+* Badge **Terlambat**
+* Menampilkan jumlah hari keterlambatan
+* Muncul otomatis jika status masih **Dipinjam** dan melewati tanggal kembali
+
+### Screenshot
+
+![Badge Terlambat](screenshots/dashboard-terlambat.png)
+
+---
+
+## Reminder Pengembalian
+
+Pada halaman detail transaksi ditampilkan peringatan apabila buku belum dikembalikan dan telah melewati batas pengembalian.
+
+### Fitur
+
+* Alert peringatan berwarna merah
+* Menampilkan jumlah hari keterlambatan
+* Mengingatkan petugas untuk segera melakukan pengembalian buku
+
+### Screenshot
+
+![Reminder Terlambat](screenshots/reminder-terlambat.png)
+
+---
+
+# 🏁 Kesimpulan
+
+Project ini berhasil mengimplementasikan seluruh fitur pada Pertemuan 15, yaitu:
+
+* ✅ Fitur Pengembalian Buku
+* ✅ Perhitungan Denda Otomatis
+* ✅ Update Stok Buku Otomatis
+* ✅ Laporan Transaksi
+* ✅ Filter Laporan
+* ✅ Export PDF
+* ✅ Dashboard Buku Terlambat
+* ✅ Badge Keterlambatan
+* ✅ Reminder Pengembalian Buku
+
+Seluruh fitur telah diuji dan berjalan dengan baik sehingga dapat membantu pengelolaan transaksi pada Sistem Informasi Perpustakaan berbasis Laravel.
