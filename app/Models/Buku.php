@@ -119,4 +119,10 @@ class Buku extends Model
     {
     return $query->where('tahun_terbit', '>=', 2024);
     }
+
+    // Relasi ke transaksi
+    public function transaksis()
+    {
+        return $this->hasMany(Transaksi::class);
+    }
 }

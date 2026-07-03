@@ -101,4 +101,10 @@ class Anggota extends Model
     return $query->whereMonth('tanggal_daftar', now()->month)
                  ->whereYear('tanggal_daftar', now()->year);
     }
+
+    // Relasi ke transaksi
+    public function transaksis()
+    {
+        return $this->hasMany(Transaksi::class);
+    }
 }
